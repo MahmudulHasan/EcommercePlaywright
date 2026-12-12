@@ -1,15 +1,14 @@
 name: E2E tests
 
-# Manual runs only. Automatic triggers are switched off because Cloudflare on
-# practicesoftwaretesting.com blocks GitHub-hosted runners with a bot check, so
-# every test fails there. To turn them back on (e.g. after pointing BASE_URL at a
-# self-hosted copy of the shop), add triggers such as:
-#   push:
-#     branches: [main]
-#   pull_request:
-#   schedule:
-#     - cron: '0 2 * * *'
+# Pushes to main and pull requests run the type check and lint only.
+# The browser tests (e2e job) run only from the "Run workflow" button: Cloudflare on
+# practicesoftwaretesting.com blocks GitHub-hosted runners with a bot check, so they
+# fail there. To run them automatically again (e.g. after pointing BASE_URL at a
+# self-hosted copy of the shop), remove the `if:` on the e2e job.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       browsers:
@@ -42,6 +41,7 @@ jobs:
   e2e:
     name: E2E (${{ matrix.browser }})
     needs: check
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
