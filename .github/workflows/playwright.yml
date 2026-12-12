@@ -75,6 +75,14 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
+      - name: Upload Cucumber and JUnit reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-reports-${{ matrix.browser }}
+          path: reports/
+          retention-days: 14
+
       - name: Upload traces and videos of failures
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4

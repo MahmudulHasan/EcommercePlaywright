@@ -3,7 +3,7 @@ import playwright from 'eslint-plugin-playwright';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['node_modules/', '.features-gen/', 'playwright-report/', 'test-results/', 'blob-report/'] },
+  { ignores: ['node_modules/', '.features-gen/', 'playwright-report/', 'test-results/', 'blob-report/', 'reports/'] },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {

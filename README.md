@@ -10,6 +10,7 @@ End-to-end BDD tests for the [Practice Software Testing](https://practicesoftwar
 - Gherkin `.feature` files with typed step definitions that use Playwright fixtures.
 - Page Object Model with `getByTestId` / `getByRole` locators and web-first assertions.
 - Parallel runs, retries on CI, and HTML report with screenshots, videos and traces of failures.
+- Cucumber HTML, Cucumber JSON and JUnit XML reports for BDD readers and CI dashboards.
 - Cross-browser projects: Chromium and Firefox.
 - Self-cleaning: products created by tests are removed through the API, even when a test fails.
 - Type checking and ESLint (`typescript-eslint` + `eslint-plugin-playwright`), so a missing `await` fails the build.
@@ -34,7 +35,8 @@ npx playwright install --with-deps chromium   # add firefox for cross-browser ru
 | `npm run test:all-browsers` | Every scenario on Chromium and Firefox |
 | `npm run test:headed` | Chromium with a visible browser |
 | `npm run test:ui` | Playwright UI mode |
-| `npm run report` | Open the last HTML report |
+| `npm run report` | Open the last Playwright HTML report |
+| `npm run report:cucumber` | Open the last Cucumber HTML report |
 | `npm run check` | Type check and lint |
 
 Each test script runs `bddgen` first, which compiles `features/` into Playwright specs in `.features-gen/` (git-ignored).
@@ -50,6 +52,18 @@ test-data/       Test users (overridable through environment variables)
 .github/workflows/playwright.yml   CI pipeline (manual trigger)
 playwright.config.ts               Browsers, base URL, timeouts, reporters
 ```
+
+## Reports
+Every run writes these reports:
+
+| Report | Location | Use it for |
+| --- | --- | --- |
+| Playwright HTML | `playwright-report/index.html` | Debugging: steps, screenshots, videos and traces of failures |
+| Cucumber HTML | `reports/cucumber-report.html` | Reading results as Features, Scenarios and Given/When/Then steps; one self-contained file to share |
+| Cucumber JSON | `reports/cucumber-report.json` | Feeding tools such as Allure, Xray or other Cucumber dashboards |
+| JUnit XML | `reports/junit.xml` | Jenkins, GitLab, Azure DevOps and other CI test dashboards |
+
+The Cucumber reports embed failure screenshots but leave out videos and traces, which stay in the Playwright report. In GitHub Actions the `reports/` folder is uploaded as the `cucumber-reports-<browser>` artifact.
 
 ## Configuration
 Everything works with no setup, using the site's public demo accounts. To override, copy `.env.example` to `.env` and set any of `BASE_URL`, `API_BASE_URL`, `TEST_USER_PASSWORD`, `ADMIN_EMAIL`, `CUSTOMER_EMAIL`, `CUSTOMER2_EMAIL`. In GitHub Actions, set `BASE_URL` as a repository variable and `TEST_USER_PASSWORD` as a secret.

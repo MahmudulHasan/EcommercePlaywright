@@ -11,6 +11,7 @@
     "test:headed": "bddgen && playwright test --project=chromium --headed",
     "test:ui": "bddgen && playwright test --ui",
     "report": "playwright show-report",
+    "report:cucumber": "open reports/cucumber-report.html",
     "typecheck": "bddgen && tsc --noEmit",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint"

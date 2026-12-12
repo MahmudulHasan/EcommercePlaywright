@@ -11,5 +11,5 @@
     "noEmit": true
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", ".features-gen", "playwright-report", "test-results"]
+  "exclude": ["node_modules", ".features-gen", "playwright-report", "test-results", "reports"]
 }
